@@ -1,0 +1,5 @@
+*.exe binary
+*.ico binary
+*.png binary
+Linux/*/switchSync binary
+Mac/switchSync binary

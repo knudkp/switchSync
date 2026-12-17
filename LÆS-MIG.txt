@@ -1,0 +1,21 @@
+switchSync 2.2
+==============
+
+Åbn index.html i din browser for at se en præsentation og downloade programmet.
+
+Mapper:
+  Windows/          switchSync.exe (Windows 10/11, 64-bit)
+  Linux/x86_64/     almindelig Linux-pc eller -server
+  Linux/arm64/      Raspberry Pi 64-bit, nyere Sailfish
+  Linux/armv7/      Raspberry Pi 32-bit, ældre Sailfish
+  Mac/              alle Mac'er (Intel og Apple Silicon)
+  Kildekode/        C-kildekode, Makefile, ikon og README
+
+Start:
+  Windows:  switchSync.exe
+  Linux:    chmod +x switchSync  og derefter  ./switchSync
+  Mac:      chmod +x switchSync
+            xattr -d com.apple.quarantine switchSync
+            ./switchSync
+
+Hjælp:  -h     Om:  /about     Rapport:  -rs5 /rapport

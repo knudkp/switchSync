@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>switchSync – se hvem der er på dit netværk</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #0b1a2e;
+    --bg2: #10243f;
+    --card: #142c4c;
+    --line: #234470;
+    --text: #e6eef7;
+    --muted: #9fb3c8;
+    --green: #3ee08f;
+    --red: #eb4848;
+    --yellow: #f2c94c;
+    --grey: #7a8a9c;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+  }
+  a { color: var(--green); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* top */
+  header.top { border-bottom: 1px solid var(--line); background: rgba(11,26,46,.9); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(6px); }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+  header.top img { width: 32px; height: 32px; }
+  header.top b { font-size: 18px; letter-spacing: .2px; }
+  header.top nav { margin-left: auto; display: flex; gap: 22px; }
+  header.top nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  header.top nav a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { padding: 72px 0 56px; background: radial-gradient(900px 400px at 75% 0%, #1a3f6b 0%, transparent 70%); }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: 46px; line-height: 1.1; margin: 0 0 18px; letter-spacing: -.5px; }
+  .hero h1 span { color: var(--green); }
+  .hero p.lead { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none;
+    border: 1px solid var(--line); color: var(--text); background: var(--card);
+  }
+  .btn.primary { background: var(--green); color: #06261a; border-color: var(--green); }
+  .btn:hover { filter: brightness(1.08); }
+  .hero .facts { margin-top: 26px; color: var(--muted); font-size: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .hero .facts span::before { content: "✓ "; color: var(--green); }
+  .hero .logo { text-align: center; }
+  .hero .logo img { width: 240px; height: 240px; filter: drop-shadow(0 20px 40px rgba(0,0,0,.45)); }
+
+  /* sektioner */
+  section { padding: 64px 0; }
+  section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h2 { font-size: 30px; margin: 0 0 10px; letter-spacing: -.3px; }
+  p.sub { color: var(--muted); margin: 0 0 32px; max-width: 46em; }
+
+  /* funktioner */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .feat h3 { margin: 0 0 8px; font-size: 17px; }
+  .feat p { margin: 0; color: var(--muted); font-size: 15px; }
+  .feat .ic { font-size: 22px; margin-bottom: 10px; display: block; }
+
+  /* terminal */
+  .term {
+    background: #050d18; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  }
+  .term .bar { background: #0f1f35; padding: 9px 14px; display: flex; gap: 7px; align-items: center; color: var(--muted); font-size: 13px; }
+  .term .bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3e5a; display: inline-block; }
+  .term pre { margin: 0; padding: 16px 18px; font: 13px/1.5 var(--mono); color: #d5dfea; overflow-x: auto; white-space: pre; }
+  .g { color: var(--green); } .r { color: var(--red); } .y { color: var(--yellow); } .k { color: var(--grey); } .b { font-weight: 700; color: #fff; }
+  .shots { display: grid; gap: 22px; }
+  .shots figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  figure { margin: 0; }
+
+  /* download */
+  .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .plat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; position: relative; display: flex; flex-direction: column; }
+  .plat.you { border-color: var(--green); box-shadow: 0 0 0 1px var(--green) inset; }
+  .plat .tag { display: none; position: absolute; top: -11px; left: 18px; background: var(--green); color: #06261a; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 20px; }
+  .plat.you .tag { display: block; }
+  .plat h3 { margin: 0 0 4px; font-size: 20px; }
+  .plat .req { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+  .plat .files { display: grid; gap: 8px; margin-bottom: 16px; }
+  .plat .files a {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 9px; background: #0d2039; border: 1px solid var(--line);
+    color: var(--text); text-decoration: none; font-size: 15px;
+  }
+  .plat .files a:hover { border-color: var(--green); }
+  .plat .files a small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .plat .how { margin-top: auto; font-size: 13px; color: var(--muted); }
+  .plat code, p code, li code { font-family: var(--mono); font-size: 13px; background: #0d2039; border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; color: #d5dfea; }
+  .src { margin-top: 22px; color: var(--muted); font-size: 15px; }
+
+  /* brug */
+  table.opts { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.opts td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.opts td:first-child { font-family: var(--mono); color: var(--green); white-space: nowrap; width: 1%; }
+  table.opts tr:last-child td { border-bottom: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .ex { display: grid; gap: 10px; }
+  .ex div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .ex code { display: block; font-family: var(--mono); font-size: 14px; color: #fff; background: none; border: 0; padding: 0; }
+  .ex span { color: var(--muted); font-size: 14px; }
+
+  /* om */
+  .about { text-align: center; }
+  .about p { color: var(--muted); max-width: 40em; margin: 0 auto 14px; }
+  .about .btn { margin-top: 10px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 860px) {
+    .hero .wrap, .two { grid-template-columns: 1fr; }
+    .hero .logo { order: -1; }
+    .hero .logo img { width: 150px; height: 150px; }
+    .hero h1 { font-size: 36px; }
+    .grid3, .dl { grid-template-columns: 1fr; }
+    header.top nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="assets/icon.png" alt="">
+    <b>switchSync</b>
+    <nav>
+      <a href="#funktioner">Funktioner</a>
+      <a href="#se-den">Se den</a>
+      <a href="#download">Download</a>
+      <a href="#brug">Brug</a>
+      <a href="#om">Om</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Se hvem der er på <span>dit netværk</span> – lige nu.</h1>
+      <p class="lead">switchSync scanner dit lokale netværk på få sekunder og viser med grønt og rødt, hvilke enheder der er online, hvilke der forsvinder, og hvornår. Ét lille program, ingen installation.</p>
+      <div class="btns">
+        <a class="btn primary" href="#download" id="heroDl">Download switchSync</a>
+        <a class="btn" href="#se-den">Se hvordan den ser ud</a>
+      </div>
+      <div class="facts">
+        <span>Gratis</span><span>Ingen installation</span><span>Virker med enhver switch</span><span>Windows, Linux og Mac</span>
+      </div>
+    </div>
+    <div class="logo"><img src="assets/icon.png" alt="switchSync-ikon"></div>
+  </div>
+</div>
+
+<section id="funktioner">
+  <div class="wrap">
+    <h2>Det kan switchSync</h2>
+    <p class="sub">Den virker med en helt almindelig switch. Den spørger ikke switchen, den pinger enhederne på netværket.</p>
+    <div class="grid3">
+      <div class="feat"><span class="ic">⚡</span><h3>Hurtig scanning</h3><p>Pinger alle 254 adresser på én gang og er færdig på få sekunder.</p></div>
+      <div class="feat"><span class="ic">🟢</span><h3>Grønt og rødt</h3><p>Grøn er online. Rød er forsvundet, med tidspunktet for hvornår.</p></div>
+      <div class="feat"><span class="ic">🏷️</span><h3>Navn, MAC og svartid</h3><p>IP-adresse, navn, MAC-adresse og svartid for hver enhed på én skærm.</p></div>
+      <div class="feat"><span class="ic">🔁</span><h3>Kør løbende eller et antal gange</h3><p><code>-rc</code> kører hele tiden. <code>-rs5</code> kører 5 scanninger. <code>-t20</code> giver 20 sekunder mellem hver.</p></div>
+      <div class="feat"><span class="ic">📊</span><h3>Rapport til sidst</h3><p>Med <code>/rapport</code> får du et sammendrag med oppetid, svartider og en tidslinje for hver enhed.</p></div>
+      <div class="feat"><span class="ic">🔌</span><h3>SNMP til større switche</h3><p>Har du en administreret switch, viser <code>switchSync snmp</code> hver port med status og trafik.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="se-den">
+  <div class="wrap">
+    <h2>Sådan ser den ud</h2>
+    <p class="sub">Eksempler på skærmbilleder. Navne og adresser er opdigtede.</p>
+    <div class="shots">
+      <figure>
+        <div class="term">
+          <div class="bar"><i></i><i></i><i></i>&nbsp; switchSync.exe</div>
+<pre><span class="b">switchSync</span>  netværk 192.168.1.0/24  opdateret: 2026-12-17 12:07:02
+Online: <span class="g">6</span>   Offline: <span class="r">1</span>   (scan 4)
+
+  <span class="b">IP               Navn                             MAC                   Svar  Status</span>
+  192.168.1.1      router.lan                       a4:91:b1:0c:22:e0     1 ms  <span class="g">online</span>  siden 12:06:32
+  192.168.1.10     nas.lan                          00:11:32:7a:4f:19     1 ms  <span class="g">online</span>  siden 12:06:32
+  192.168.1.20     telefon                          d2:5e:8c:41:aa:03    24 ms  <span class="g">online</span>  siden 12:06:52
+  192.168.1.23     tablet                           6c:4a:85:19:b2:7d          -  <span class="r">offline</span>  siden 12:06:42
+  192.168.1.40     printer.lan                      3c:2a:f4:88:01:5c     3 ms  <span class="g">online</span>  siden 12:06:32
+  192.168.1.50     tv                               f8:3b:1d:60:9e:42     4 ms  <span class="g">online</span>  siden 12:06:32
+  192.168.1.105    pc-kontor (denne pc)                                   0 ms  <span class="g">online</span>  siden 12:06:32
+
+<span class="g">grøn</span>=online  <span class="r">rød</span>=offline/forsvundet
+Kører hele tiden – scanner hvert 10. sekund  (Ctrl+C for at stoppe)</pre>
+        </div>
+        <figcaption>Løbende overvågning: <code>switchSync.exe</code></figcaption>
+      </figure>
+      <figure>
+        <div class="term">
+          <div class="bar"><i></i><i></i><i></i>&nbsp; switchSync.exe -t20 -rs7 /rapport</div>
+<pre><span class="b">==================================== RAPPORT ====================================</span>
+  Mål:      netværk 192.168.1.0/24  (254 adresse(r))
+  Periode:  12:00:01 – 12:02:01  (7 scanninger, 20 sek. mellem hver)
+  Enheder:  5 set   <span class="g">2 altid online</span>   <span class="y">1 ustabile</span>   <span class="r">1 forsvundet</span>   <span class="g">1 nye</span>
+
+  <span class="b">IP               Navn                           Oppe  Svartid min/gns/max  Forløb   Vurdering</span>
+  192.168.1.1      router.lan                 <span class="g">7/7 100%</span>  1/2/5 ms             <span class="g">███████</span>  <span class="g">altid online</span>
+  192.168.1.10     nas.lan                    <span class="g">7/7 100%</span>  1/1/2 ms             <span class="g">███████</span>  <span class="g">altid online</span>
+  192.168.1.20     telefon                    <span class="y">5/7  71%</span>  12/24/61 ms          <span class="r">··</span><span class="g">█████</span>  <span class="g">ny – kom i scan 3</span>
+  192.168.1.23     tablet                     <span class="y">4/7  57%</span>  4/5/7 ms             <span class="g">████</span><span class="r">···</span>  <span class="r">forsvandt i scan 5</span>
+  192.168.1.40     printer.lan                <span class="y">4/7  57%</span>  3/8/11 ms            <span class="g">█</span><span class="r">·</span><span class="g">█</span><span class="r">·</span><span class="g">█</span><span class="r">·</span><span class="g">█</span>  <span class="y">ustabil – 6 skift</span>
+
+  Forløb: <span class="g">█</span>=svarede  <span class="r">·</span>=svarede ikke   (ældste til venstre)</pre>
+        </div>
+        <figcaption>Rapport efter 7 scanninger: <code>switchSync.exe -t20 -rs7 /rapport</code></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2>Download</h2>
+    <p class="sub">Vælg din platform. Programmet er én fil, som du bare starter. Der er intet at installere.</p>
+    <div class="dl">
+      <div class="plat" id="p-win">
+        <span class="tag">Anbefalet til dig</span>
+        <h3>Windows</h3>
+        <p class="req">Windows 10 og 11, 64-bit</p>
+        <div class="files">
+          <a href="Windows/switchSync.exe" download>switchSync.exe <small>Windows 64-bit</small></a>
+        </div>
+        <div class="how">Gem filen, åbn en kommandoprompt i samme mappe og skriv <code>switchSync.exe</code></div>
+      </div>
+      <div class="plat" id="p-linux">
+        <span class="tag">Anbefalet til dig</span>
+        <h3>Linux</h3>
+        <p class="req">Alle nyere Linux-systemer, ingen ekstra pakker</p>
+        <div class="files">
+          <a href="Linux/x86_64/switchSync" download="switchSync">PC / server <small>x86_64</small></a>
+          <a href="Linux/arm64/switchSync" download="switchSync">Raspberry Pi 64-bit, Sailfish <small>arm64</small></a>
+          <a href="Linux/armv7/switchSync" download="switchSync">Raspberry Pi 32-bit, ældre Sailfish <small>armv7</small></a>
+        </div>
+        <div class="how"><code>chmod +x switchSync</code> og derefter <code>./switchSync</code></div>
+      </div>
+      <div class="plat" id="p-mac">
+        <span class="tag">Anbefalet til dig</span>
+        <h3>Mac</h3>
+        <p class="req">Intel og Apple Silicon (M1–M4) i én fil</p>
+        <div class="files">
+          <a href="Mac/switchSync" download="switchSync">switchSync <small>Universal</small></a>
+        </div>
+        <div class="how"><code>chmod +x switchSync</code>, derefter <code>xattr -d com.apple.quarantine switchSync</code> og <code>./switchSync</code></div>
+      </div>
+    </div>
+    <p class="src">Kildekoden ligger i mappen Kildekode: <a href="Kildekode/switchSync.c">switchSync.c</a>, <a href="Kildekode/Makefile">Makefile</a> og <a href="Kildekode/README.md">README.md</a>. Den er skrevet i ren C uden eksterne biblioteker.</p>
+  </div>
+</section>
+
+<section class="alt" id="brug">
+  <div class="wrap">
+    <h2>Sådan bruger du den</h2>
+    <p class="sub">Uden valg scanner switchSync selv dit lokale netværk og kører, til du trykker Ctrl+C.</p>
+    <div class="two">
+      <table class="opts">
+        <tr><td>-t20</td><td>20 sekunder mellem scanninger (standard 10)</td></tr>
+        <tr><td>-rc</td><td>Kør hele tiden, til du trykker Ctrl+C (standard)</td></tr>
+        <tr><td>-rs5</td><td>Kør 5 scanninger og stop</td></tr>
+        <tr><td>/rapport</td><td>Vis en samlet rapport til sidst, efter <code>-rs</code> eller ved Ctrl+C</td></tr>
+        <tr><td>-g</td><td>Vis et gitter med alle adresser</td></tr>
+        <tr><td>-n</td><td>Slå navneopslag fra (hurtigere)</td></tr>
+        <tr><td>-w600</td><td>Ventetid på svar i millisekunder (standard 600)</td></tr>
+        <tr><td>-h</td><td>Hjælp</td></tr>
+        <tr><td>/about</td><td>Om switchSync</td></tr>
+      </table>
+      <div class="ex">
+        <div><code>switchSync.exe</code><span>Scan dit netværk løbende</span></div>
+        <div><code>switchSync.exe -t20 -rs7 /rapport</code><span>7 scanninger med 20 sekunders mellemrum og en rapport til sidst</span></div>
+        <div><code>switchSync.exe 192.168.1.1 192.168.1.20</code><span>Hold øje med bestemte enheder</span></div>
+        <div><code>switchSync.exe -g 192.168.1.0/24</code><span>Et bestemt netværk med gitter</span></div>
+        <div><code>switchSync.exe snmp -d -c public 192.168.1.2</code><span>Administreret switch med SNMP</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="om">
+  <div class="wrap about">
+    <h2>Om switchSync</h2>
+    <p>(C) 2026 - Knud Kjølhede Petersen. SwitchSync er udviklet til Linux, Windows og MAC udstyr.</p>
+    <p>Ved fair brug, overvej en donation via <a href="https://paypal.me/knudkp" target="_blank" rel="noopener">paypal.me/knudkp</a></p>
+    <a class="btn primary" href="https://paypal.me/knudkp" target="_blank" rel="noopener">Giv en donation</a>
+  </div>
+</section>
+
+<footer>switchSync 2.2 · Brug den kun på netværk, du selv ejer eller har lov til at overvåge.</footer>
+
+<script>
+  // Fremhæv platformen, som besøgende bruger
+  (function () {
+    var ua = navigator.userAgent || "", id = null;
+    if (/Windows/i.test(ua)) id = "p-win";
+    else if (/Macintosh|Mac OS X/i.test(ua)) id = "p-mac";
+    else if (/Linux|X11/i.test(ua) && !/Android/i.test(ua)) id = "p-linux";
+    if (id) {
+      document.getElementById(id).classList.add("you");
+      var names = { "p-win": "Windows", "p-mac": "Mac", "p-linux": "Linux" };
+      document.getElementById("heroDl").textContent = "Download til " + names[id];
+    }
+  })();
+</script>
+</body>
+</html>
