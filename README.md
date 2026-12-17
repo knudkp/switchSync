@@ -10,13 +10,17 @@ switchSync scanner dit lokale netværk på få sekunder og viser med grønt og r
 
 | Platform | Fil |
 |---|---|
-| Windows 10/11, 64-bit | [`Windows/switchSync.exe`](Windows/switchSync.exe) |
-| Linux pc/server (x86_64) | [`Linux/x86_64/switchSync`](Linux/x86_64/switchSync) |
-| Linux ARM 64-bit (Raspberry Pi 64-bit, nyere Sailfish) | [`Linux/arm64/switchSync`](Linux/arm64/switchSync) |
-| Linux ARM 32-bit (Raspberry Pi 32-bit, ældre Sailfish) | [`Linux/armv7/switchSync`](Linux/armv7/switchSync) |
-| Mac (Intel og Apple Silicon) | [`Mac/switchSync`](Mac/switchSync) |
+| Windows 10/11, 64-bit | [Download](https://github.com/knudkp/switchSync/raw/main/Windows/switchSync.exe) – `Windows/switchSync.exe` |
+| Linux pc/server (x86_64) | [Download](https://github.com/knudkp/switchSync/raw/main/Linux/x86_64/switchSync) – `Linux/x86_64/switchSync` |
+| Linux ARM 64-bit (Raspberry Pi 64-bit, nyere Sailfish) | [Download](https://github.com/knudkp/switchSync/raw/main/Linux/arm64/switchSync) – `Linux/arm64/switchSync` |
+| Linux ARM 32-bit (Raspberry Pi 32-bit, ældre Sailfish) | [Download](https://github.com/knudkp/switchSync/raw/main/Linux/armv7/switchSync) – `Linux/armv7/switchSync` |
+| Mac (Intel og Apple Silicon) | [Download](https://github.com/knudkp/switchSync/raw/main/Mac/switchSync) – `Mac/switchSync` |
 
-`index.html` er en præsentationsside med de samme downloads.
+Klik på **Download** for at hente filen direkte.
+
+Hele pakken som ZIP (programmer, kildekode og præsentationsside) findes under [Releases](https://github.com/knudkp/switchSync/releases/latest).
+
+`index.html` er en præsentationsside med de samme downloads. Den kan vises med GitHub Pages på `https://knudkp.github.io/switchSync/`.
 
 ## Start
 
