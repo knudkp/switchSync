@@ -18,7 +18,7 @@ switchSync scanner dit lokale netværk på få sekunder og viser med grønt og r
 
 Klik på **Download** for at hente filen direkte.
 
-Hele pakken som ZIP (programmer, kildekode og præsentationsside) findes under [Releases](https://github.com/knudkp/switchSync/releases/latest).
+**Hele pakken som ZIP** (alle programmer, kildekode og præsentationsside): [Download switchSync-2.2.zip](https://github.com/knudkp/switchSync/raw/main/Download/switchSync-2.2.zip)
 
 `index.html` er en præsentationsside med de samme downloads. Den kan vises med GitHub Pages på `https://knudkp.github.io/switchSync/`.
 
